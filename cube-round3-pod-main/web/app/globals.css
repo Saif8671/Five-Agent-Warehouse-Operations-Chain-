@@ -406,3 +406,259 @@ html.dark .neu-btn-secondary {
 button {
   min-height: 44px;
 }
+
+/* ========================================================================
+   PANCHA OPERATIONS BRAND SYSTEM
+   Light-first visual language based on the supplied reference mark:
+   white canvas, navy ink, restrained blue actions, fine borders, and
+   low-contrast surfaces instead of glass/neumorphic effects.
+   ======================================================================== */
+:root {
+  --brand-ink: #14213d;
+  --brand-navy: #172554;
+  --brand-blue: #2f6fed;
+  --brand-blue-soft: #eaf1ff;
+  --brand-canvas: #f8fafc;
+  --brand-surface: #ffffff;
+  --brand-line: #dbe4ef;
+  --brand-muted: #64748b;
+  --brand-shadow: 0 10px 28px rgba(20, 33, 61, 0.06);
+}
+
+html:not(.dark),
+html:not(.dark) body {
+  background: var(--brand-canvas) !important;
+  color: var(--brand-ink) !important;
+}
+
+html:not(.dark) body {
+  font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6 {
+  color: var(--brand-ink) !important;
+  letter-spacing: -0.035em;
+}
+
+html:not(.dark) .neu-flat,
+html:not(.dark) .neu-flat-sm,
+html:not(.dark) .neu-pressed,
+html:not(.dark) .neu-pressed-deep,
+html:not(.dark) .neu-pressed-sm,
+html:not(.dark) .neu-icon-well {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  box-shadow: var(--brand-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not(.dark) .neu-btn-primary,
+html:not(.dark) .neu-btn-highlight {
+  background: var(--brand-navy) !important;
+  border: 1px solid var(--brand-navy) !important;
+  border-radius: 8px;
+  box-shadow: 0 5px 14px rgba(23, 37, 84, 0.16) !important;
+}
+
+html:not(.dark) .neu-btn-primary:hover,
+html:not(.dark) .neu-btn-highlight:hover {
+  background: #203875 !important;
+  box-shadow: 0 8px 20px rgba(23, 37, 84, 0.22) !important;
+}
+
+html:not(.dark) .neu-btn-secondary,
+html:not(.dark) .neu-input {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) .neu-input:focus {
+  border-color: var(--brand-blue) !important;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12) !important;
+}
+
+html:not(.dark) .universal-site-header {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+html:not(.dark) .universal-nav-pill {
+  height: 36px;
+  border-radius: 6px;
+  border-color: var(--brand-line) !important;
+  background: transparent !important;
+  color: var(--brand-muted) !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) .universal-nav-pill:hover {
+  color: var(--brand-navy) !important;
+  border-color: #b8c8dd !important;
+  background: var(--brand-blue-soft) !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) .universal-btn-solid {
+  background: var(--brand-navy) !important;
+  border-color: var(--brand-navy) !important;
+  border-radius: 7px;
+  box-shadow: 0 5px 14px rgba(23, 37, 84, 0.16) !important;
+}
+
+html:not(.dark) .universal-btn-solid:hover {
+  background: #203875 !important;
+  border-color: #203875 !important;
+}
+
+html:not(.dark) .content-drawer,
+html:not(.dark) .content-section,
+html:not(.dark) .card,
+html:not(.dark) .agent-card,
+html:not(.dark) .ready-card {
+  border-color: var(--brand-line) !important;
+}
+
+@media (max-width: 900px) {
+  html:not(.dark) .universal-site-header {
+    padding: 12px 18px;
+  }
+
+  html:not(.dark) .universal-logo {
+    max-width: calc(100vw - 112px);
+  }
+
+  html:not(.dark) .universal-brand-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ========================================================================
+   MOTION SYSTEM
+   Small, purposeful transitions make the interface feel alive without
+   competing with operational data.
+   ======================================================================== */
+@keyframes brand-page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes brand-header-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes brand-mark-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}
+
+@keyframes brand-line-pulse {
+  0%, 100% { opacity: 0.45; transform: scaleX(0.94); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+html:not(.dark) .universal-site-header {
+  animation: brand-header-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:not(.dark) .universal-logo-mark {
+  animation: brand-mark-float 4s ease-in-out 0.7s infinite;
+}
+
+html:not(.dark) .universal-nav-pill,
+html:not(.dark) .universal-header-cta {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease, border-color 220ms ease,
+    box-shadow 220ms ease, color 220ms ease;
+}
+
+html:not(.dark) .universal-nav-pill:nth-child(1) { animation: brand-header-in 0.5s 0.08s both; }
+html:not(.dark) .universal-nav-pill:nth-child(2) { animation: brand-header-in 0.5s 0.14s both; }
+html:not(.dark) .universal-nav-pill:nth-child(3) { animation: brand-header-in 0.5s 0.2s both; }
+html:not(.dark) .universal-nav-pill:nth-child(4) { animation: brand-header-in 0.5s 0.26s both; }
+
+html:not(.dark) .universal-nav-pill:hover,
+html:not(.dark) .universal-header-cta:hover {
+  transform: translateY(-2px);
+}
+
+html:not(.dark) .vesper-inverted-root .hero-copy,
+html:not(.dark) .vesper-inverted-root .stats,
+html:not(.dark) .vesper-inverted-root .content-section {
+  animation: brand-page-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:not(.dark) .vesper-inverted-root .hero-copy { animation-delay: 0.12s; }
+html:not(.dark) .vesper-inverted-root .stats { animation-delay: 0.24s; }
+html:not(.dark) .vesper-inverted-root .content-section { animation-delay: 0.08s; }
+
+html:not(.dark) .vesper-inverted-root .card,
+html:not(.dark) .vesper-inverted-root .agent-card,
+html:not(.dark) .vesper-inverted-root .ready-card {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease, border-color 260ms ease;
+}
+
+html:not(.dark) .vesper-inverted-root .card:hover,
+html:not(.dark) .vesper-inverted-root .agent-card:hover,
+html:not(.dark) .vesper-inverted-root .ready-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(20, 33, 61, 0.1);
+  border-color: #b8c8dd !important;
+}
+
+html:not(.dark) .build-pipeline,
+html:not(.dark) .capture-studio,
+html:not(.dark) .auto-connect-panel,
+html:not(.dark) .bulk-import-panel {
+  animation: brand-page-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:not(.dark) .bp-station-button,
+html:not(.dark) .bp-list-row,
+html:not(.dark) .build-pipeline button,
+html:not(.dark) .build-pipeline select {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+
+html:not(.dark) .bp-station-button:hover {
+  transform: translateY(-4px);
+}
+
+html:not(.dark) .bp-list-row:hover {
+  transform: translateX(4px);
+  box-shadow: 0 5px 16px rgba(20, 33, 61, 0.07);
+}
+
+html:not(.dark) .bp-station-block polygon {
+  animation: brand-line-pulse 3.4s ease-in-out infinite;
+}
+
+html:not(.dark) .bp-station-block:nth-child(2n) polygon {
+  animation-delay: 0.8s;
+}
+
+html:not(.dark) .bp-station-block:nth-child(3n) polygon {
+  animation-delay: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
