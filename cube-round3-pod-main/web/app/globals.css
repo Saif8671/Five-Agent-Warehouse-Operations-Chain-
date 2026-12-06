@@ -19,8 +19,8 @@
   --neu-text-primary: #0F172A;
   --neu-text-secondary: #334155;
   --neu-text-muted: #64748B;
-  --neu-accent: #773C30;
-  --neu-accent-hover: #991B1B;
+  --neu-accent: #172554;
+  --neu-accent-hover: #1E3A8A;
   --neu-border-color: rgba(148, 163, 184, 0.45);
 
   /* Clean, crisp depth with clear distinguishable borders and contrast */
@@ -102,12 +102,12 @@ html:not(.dark) .neu-accent,
 html:not(.dark) [class*="text-[#C4F82A]"],
 html:not(.dark) [class*="text-[#6BFF86]"],
 html:not(.dark) [class*="text-[#00FFAA]"] {
-  color: #773C30 !important;
+  color: #172554 !important;
 }
 
 html:not(.dark) [class*="text-[#5A3E2B]"],
 html:not(.dark) [class*="text-[#6E492F]"] {
-  color: #773C30 !important;
+  color: #172554 !important;
 }
 
 /* DARK MODE: Exact Vesper.ai Palette (Pure black #000000, #ffffff text, #9a9a9a muted, #d8d8d8 stat) */
@@ -159,7 +159,7 @@ html.dark textarea::placeholder {
 }
 
 html.dark .neu-accent,
-html.dark [class*="text-[#773C30]"],
+  html.dark [class*="text-[#172554]"],
 html.dark [class*="text-[#5A3E2B]"],
 html.dark [class*="text-[#6E492F]"],
 html.dark [class*="text-[#C4F82A]"] {

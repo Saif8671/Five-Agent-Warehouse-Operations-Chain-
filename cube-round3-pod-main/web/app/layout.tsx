@@ -6,8 +6,8 @@ import BackgroundShader from '@/components/BackgroundShader';
 import UniversalHeader from '@/components/UniversalHeader';
 
 export const metadata: Metadata = {
-  title: 'Pancha Pandava — Operational AI Infrastructure',
-  description: 'Pancha Pandava: Autonomous Five-Agent Multi-Tenant Physical Verification & Financial Audit Pipeline.',
+  title: 'Five-Agent Warehouse Operations Chain',
+  description: 'Five-Agent Warehouse Operations Chain for receiving, prep, packing, returns, and recovery operations.',
   icons: {
     icon: '/icon.png',
   },

@@ -94,7 +94,7 @@ export default function AutoConnectPanel({ onConnect }: AutoConnectPanelProps) {
     <div className="rounded-2xl neu-pressed-sm p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 font-display font-extrabold text-sm text-slate-900 uppercase tracking-wider">
-          <PackageSearch className="w-4 h-4 text-[#773C30]" /> Catalog &amp; auto-connect
+          <PackageSearch className="w-4 h-4 text-[#172554]" /> Catalog &amp; auto-connect
         </h3>
         <span className="text-[11px] font-mono text-slate-500">
           {count === null ? '…' : `${count} products`}
@@ -124,7 +124,7 @@ export default function AutoConnectPanel({ onConnect }: AutoConnectPanelProps) {
       {best && (
         <div className="rounded-xl neu-pressed-sm p-3">
           <p className="text-xs font-semibold text-slate-700">
-            Matched <span className="font-mono text-[#773C30]">{best.sku}</span>
+            Matched <span className="font-mono text-[#172554]">{best.sku}</span>
             {best.title ? ` · ${best.title}` : ''}
           </p>
           <p className="text-[11px] font-mono text-slate-500 mt-0.5">
@@ -158,7 +158,7 @@ export default function AutoConnectPanel({ onConnect }: AutoConnectPanelProps) {
       )}
 
       {error && (
-        <p className="flex items-center gap-1 text-xs font-semibold text-[#773C30]">
+        <p className="flex items-center gap-1 text-xs font-semibold text-[#172554]">
           <AlertTriangle className="w-3.5 h-3.5" /> {error}
         </p>
       )}
@@ -175,7 +175,7 @@ export default function AutoConnectPanel({ onConnect }: AutoConnectPanelProps) {
         <button
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
-          className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#773C30] cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#172554] cursor-pointer"
         >
           {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
           Upload product catalog (CSV / JSON)

@@ -23,7 +23,7 @@ export default function UniversalHeader() {
       <Link
         href="/"
         className="universal-logo"
-        aria-label="Pancha Pandava - Operational AI Infrastructure"
+        aria-label="Five-Agent Warehouse Operations Chain"
       >
         <svg
           className="universal-logo-mark"
@@ -40,7 +40,7 @@ export default function UniversalHeader() {
           </g>
         </svg>
         <span className="universal-brand-text">
-          Pancha Pandava
+          Five-Agent Warehouse Operations Chain
         </span>
       </Link>
 
@@ -106,10 +106,10 @@ const UNIVERSAL_HEADER_STYLES = `
   align-items: center;
   gap: 9px;
   justify-self: start;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #0F172A;
+  color: #172554;
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -119,7 +119,7 @@ html.dark .universal-logo {
 }
 
 .universal-logo-mark {
-  color: #0F172A;
+  color: #172554;
   transition: transform 0.3s ease, color 0.3s ease;
 }
 
@@ -134,7 +134,7 @@ html.dark .universal-logo-mark {
 .universal-brand-text {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-weight: 600;
-  color: #0F172A;
+  color: #172554;
   transition: color 0.3s ease;
 }
 

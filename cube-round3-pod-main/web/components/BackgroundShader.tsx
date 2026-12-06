@@ -44,7 +44,7 @@ const BACKGROUND_SHADER_STYLES = `
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: invert(1) hue-rotate(180deg) contrast(1.15) opacity(0.3);
+  filter: invert(1) hue-rotate(180deg) contrast(1.15) opacity(0);
   mix-blend-mode: multiply;
   pointer-events: none;
   transition: opacity 0.5s ease, filter 0.5s ease;
@@ -60,7 +60,7 @@ html.dark .hero-video-invert {
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0;
   transition: opacity 0.5s ease, background 0.5s ease;
 }
 

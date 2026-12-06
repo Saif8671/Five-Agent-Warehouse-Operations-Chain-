@@ -72,7 +72,7 @@ export default function CameraSettings({ settings, onChange, onClose }: CameraSe
 
   function statusIcon(stage: string) {
     const s = tests[stage];
-    if (s === 'testing') return <Loader2 className="w-3.5 h-3.5 animate-spin text-[#773C30]" />;
+    if (s === 'testing') return <Loader2 className="w-3.5 h-3.5 animate-spin text-[#172554]" />;
     if (s === 'ok') return <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />;
     if (s === 'fail') return <XCircle className="w-3.5 h-3.5 text-red-500" />;
     return null;
@@ -83,7 +83,7 @@ export default function CameraSettings({ settings, onChange, onClose }: CameraSe
       <div className="bg-white rounded-3xl p-6 max-w-lg w-full neu-flat space-y-4 text-left max-h-[85vh] flex flex-col">
         <div className="flex items-center justify-between border-b border-[var(--neu-border-color)] pb-3">
           <div className="flex items-center gap-2">
-            <Wifi className="w-5 h-5 text-[#773C30]" />
+                    <Wifi className="w-5 h-5 text-[#172554]" />
             <h3 className="font-display font-extrabold text-base text-slate-900 tracking-tight">Camera Settings</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer">

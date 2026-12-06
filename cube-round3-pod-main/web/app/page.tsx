@@ -721,7 +721,7 @@ const VESPER_INVERTED_STYLES = `
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #773C30;
+  color: #172554;
   margin-bottom: 8px;
 }
 
@@ -766,7 +766,7 @@ const VESPER_INVERTED_STYLES = `
   font-size: 11px;
   font-family: monospace;
   font-weight: 700;
-  color: #773C30;
+  color: #172554;
   margin-bottom: 12px;
 }
 
@@ -840,7 +840,7 @@ const VESPER_INVERTED_STYLES = `
 .agent-role {
   font-size: 12px;
   font-weight: 600;
-  color: #773C30;
+  color: #172554;
   margin-bottom: 10px;
 }
 
