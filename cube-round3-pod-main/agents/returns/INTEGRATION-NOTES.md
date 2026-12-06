@@ -1,6 +1,6 @@
 # Integration notes: Returns Manager
 
-Owner @Srikar-segmentation-fault. Branch `test`. Everything changed is under `agents/returns/`, plus appended comment lines in `.env.example`.
+Owner Saif ur Rahman. Branch `test`. Everything changed is under `agents/returns/`, plus appended comment lines in `.env.example`.
 
 ## 1. What was found, copied and changed
 

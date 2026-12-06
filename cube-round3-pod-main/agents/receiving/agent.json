@@ -1,7 +1,7 @@
 {
   "stage": "receiving",
   "agent_id": "receiving-agent@2",
-  "owner": "https://github.com/PavaniPatluri",
+  "owner": "Saif ur Rahman",
   "mode": "inproc",
   "url": "http://localhost:8101",
   "module": "agents.receiving.app",

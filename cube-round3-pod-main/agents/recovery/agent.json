@@ -1,7 +1,7 @@
 {
   "stage": "recovery",
   "agent_id": "recovery-manager@1",
-  "owner": "@neomon-dev",
+  "owner": "Saif ur Rahman",
   "mode": "inproc",
   "url": "http://localhost:8105",
   "module": "agents.recovery.app",

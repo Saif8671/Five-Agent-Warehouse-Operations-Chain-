@@ -1,6 +1,6 @@
 # System Architecture — Warehouse Fulfilment Chain
 
-**Author:** Saifur Rahman
+**Author:** Saif ur Rahman
 
 ## 1. Architectural Overview
 

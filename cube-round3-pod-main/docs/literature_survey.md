@@ -1,6 +1,6 @@
 # Literature Survey — Warehouse Fulfilment Chain
 
-**Author:** Saifur Rahman  
+**Author:** Saif ur Rahman  
 **Status:** Draft (replace `[Citation Placeholder]` entries with your verified academic references before final submission)
 
 ---

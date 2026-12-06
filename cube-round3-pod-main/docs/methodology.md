@@ -1,6 +1,6 @@
 # Methodology — Warehouse Fulfilment Chain
 
-**Author:** Saifur Rahman
+**Author:** Saif ur Rahman
 
 ## 1. Design Philosophy: AI Observes, Rules Decide
 

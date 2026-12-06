@@ -77,7 +77,7 @@ A contradiction between documents or data is a **finding**, not a failure. Open 
 ## Your Pod's decisions
 
 ### D-100 · Prep Manager integrated as a Python port (not HTTP), AI-observes/rules-decide preserved
-- Date / Owner: 2026-10-06 / @Manvith111 (Prep)
+- Date / Owner: 2026-10-06 / Saif ur Rahman (Prep)
 - Context: the Round 2 Prep agent (OpsConsole) is TypeScript/Next.js; the orchestrator runs agents in-process Python by default and there is no reachable deploy URL yet.
 - Options considered: (A) keep the TS app and call it over HTTP (mode:"http") — needs a live deploy; (B) port the decision design to in-process Python; (C) placeholder.
 - Decision: (B). Ported faithfully — FBA v1 rule pack (`agents/prep/rules.py`), the Gemini observation prompt (`agents/prep/vision.py`), and the deterministic engine (`evaluate` in `agents/prep/app.py`). One batched model call per unit.

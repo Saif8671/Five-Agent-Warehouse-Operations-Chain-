@@ -1,6 +1,6 @@
 # Agent Design Specification
 
-**Author:** Saifur Rahman
+**Author:** Saif ur Rahman
 
 All five agents implement `handle(request: dict) -> dict` conforming to `agent-input.schema.json` and `agent-output.schema.json`.
 

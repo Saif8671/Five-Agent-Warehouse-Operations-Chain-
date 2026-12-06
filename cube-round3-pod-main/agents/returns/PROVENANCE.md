@@ -4,7 +4,7 @@
 |---|---|
 | **Round 2 repo** | https://github.com/Srikar-segmentation-fault/cube26-rtn-0257-srikar-segmentation-fault |
 | **Round 2 commit** | `4efa1671b6d35e77e9e7ebc89fb422388d93839c` (`main`, "Fix setuptools package discovery for deployment") |
-| **Owner** | @Srikar-segmentation-fault |
+| **Owner** | Saif ur Rahman |
 | **What it does** | Checks a returned item from photos: is it the item sold (identity), is it complete (parts list), what condition is it in (Amazon's published scale), and what to do with it (restock, refurbish, liquidate, dispose, or pending review). One batched vision-model call per unit; condition and disposition come from deterministic rules, never from the model. |
 | **Original stack** | Python 3.12, FastAPI, OpenAI-compatible chat API (Groq default), local JSONL evidence store. |
 | **What was copied** | `rtn/` (including `reference_data/amazon_condition_scale.json`) and `tests/` into `core/`. Not copied: `.env`, `evidence_store/`, `data/` (uploads and about 16 MB of fixture images, rule R9), the Round 2 docs and deploy files. |

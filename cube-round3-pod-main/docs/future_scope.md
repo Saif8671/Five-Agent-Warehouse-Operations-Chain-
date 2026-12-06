@@ -1,6 +1,6 @@
 # Future Scope
 
-**Author:** Saifur Rahman
+**Author:** Saif ur Rahman
 
 1. **Physical Weight & Dimension Sensor Integration (`F-07`):**
    Connect digital dock scales and 3D dimensioning cameras to the Receiving and Prep agents (`payload.measurements`) so Recovery can automatically audit `fulfilment_fee_weight_tier` charges instead of marking them `SILENT`.

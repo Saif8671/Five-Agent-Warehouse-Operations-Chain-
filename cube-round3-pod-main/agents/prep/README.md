@@ -1,6 +1,6 @@
 # agents/prep/ · Prep Manager
 
-**Owner:** @Manvith111 · **Agent:** `prep-manager@3.0.0` · **Mode:** in-process Python
+**Owner:** Saif ur Rahman · **Agent:** `prep-manager@3.0.0` · **Mode:** in-process Python
 
 The real Prep Manager, ported from the Round 2 OpsConsole agent (see [`PROVENANCE.md`](PROVENANCE.md)).
 It is **not** the organiser stub.

@@ -2,7 +2,7 @@
 
 **An Evidence-First Multi-Agent AI System for End-to-End E-Commerce Warehouse Operations and Fee Recovery**
 
-**Author:** Saifur Rahman  
+**Author:** Saif ur Rahman  
 **Project Type:** Final Year Project (B.Tech / B.E.)  
 **License:** MIT (see [`LICENSE`](LICENSE))
 

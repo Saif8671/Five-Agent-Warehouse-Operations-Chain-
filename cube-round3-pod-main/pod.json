@@ -1,6 +1,6 @@
 {
   "project_name": "Warehouse Fulfilment Chain",
-  "owner": "Saifur Rahman",
+  "owner": "Saif ur Rahman",
   "pod_id": "warehouse-fulfilment-chain",
   "pod_type": "standard",
   "flow": "orchestration/flow.json",
@@ -8,29 +8,29 @@
     {
       "role": "Receiving Manager",
       "agent": "receiving",
-      "github": "Saifur Rahman"
+      "github": "Saif ur Rahman"
     },
     {
       "role": "Prep Manager",
       "agent": "prep",
-      "github": "Saifur Rahman"
+      "github": "Saif ur Rahman"
     },
     {
       "role": "Pack Manager",
       "agent": "pack",
-      "github": "Saifur Rahman"
+      "github": "Saif ur Rahman"
     },
     {
       "role": "Returns Manager",
       "agent": "returns",
-      "github": "Saifur Rahman"
+      "github": "Saif ur Rahman"
     },
     {
       "role": "Recovery Manager",
       "agent": "recovery",
-      "github": "Saifur Rahman"
+      "github": "Saif ur Rahman"
     }
   ],
-  "notes": "Warehouse Fulfilment Chain — Final Year Project (B.Tech/B.E.) by Saifur Rahman.",
-  "orchestration_coordinator": "Saifur Rahman"
+  "notes": "Warehouse Fulfilment Chain — Final Year Project (B.Tech/B.E.) by Saif ur Rahman.",
+  "orchestration_coordinator": "Saif ur Rahman"
 }

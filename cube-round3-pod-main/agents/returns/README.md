@@ -1,6 +1,6 @@
 # agents/returns/  ·  Returns Manager
 
-**Owner:** @Srikar-segmentation-fault  ·  **Agent id:** `returns-manager@1.0.0`  ·  **Mode:** in-process Python (`handle()`), HTTP optional
+**Owner:** Saif ur Rahman  ·  **Agent id:** `returns-manager@1.0.0`  ·  **Mode:** in-process Python (`handle()`), HTTP optional
 
 Checks a returned item from photos: is it what was sold (identity), is it complete, what condition is it in (Amazon's published scale), and what should happen to it (`restock`, `refurbish`, `liquidate`, `dispose`, `pending_review`).
 

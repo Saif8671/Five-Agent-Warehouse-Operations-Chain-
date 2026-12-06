@@ -1,6 +1,6 @@
 # Testing and Results
 
-**Author:** Saifur Rahman
+**Author:** Saif ur Rahman
 
 ## 1. Test Suite Architecture
 
