@@ -14,4 +14,3 @@ out/
 web/.next/
 *.tsbuildinfo
 .vercel
-.env*

@@ -42,10 +42,15 @@ class HttpClient:
     def __init__(self, manifest: dict):
         env = f"{manifest['stage'].upper()}_URL"
         self.url = os.environ.get(env, manifest["url"]).rstrip("/")
+        # Bypass system HTTP_PROXY for local agent endpoints (127.0.0.1 / localhost).
+        self._trust_env = not any(h in self.url for h in ("127.0.0.1", "localhost"))
 
     def run(self, request: dict, timeout_s: float) -> dict:
         try:
-            resp = httpx.post(f"{self.url}/run", json=request, timeout=timeout_s)
+            with httpx.Client(trust_env=self._trust_env) as client:
+                resp = client.post(f"{self.url}/run", json=request, timeout=timeout_s)
+        except httpx.ConnectTimeout as exc:
+            raise AgentUnavailable(f"{type(exc).__name__}: {exc}") from exc
         except httpx.TimeoutException as exc:
             raise AgentTimeout(f"{type(exc).__name__}: {exc}") from exc
         except httpx.HTTPError as exc:
@@ -57,7 +62,8 @@ class HttpClient:
         return resp.json()
 
     def health(self) -> dict:
-        return httpx.get(f"{self.url}/health", timeout=5).json()
+        with httpx.Client(trust_env=self._trust_env) as client:
+            return client.get(f"{self.url}/health", timeout=5).json()
 
 
 def client_for(stage: str):

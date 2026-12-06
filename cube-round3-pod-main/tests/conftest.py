@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -15,9 +16,12 @@ def cases():
 
 
 @pytest.fixture(autouse=True)
-def inproc_by_default(monkeypatch):
-    """Tests run in-process unless a test opts into HTTP. Remove this if all your agents are HTTP-only."""
+def inproc_by_default(monkeypatch, tmp_path):
+    """Tests run in-process unless a test opts into HTTP, and isolate INPUT_DIR when no VLM_API_KEY is set."""
     monkeypatch.setenv("ORCH_MODE", "inproc")
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    if not (os.environ.get("VLM_API_KEY") or "").strip():
+        monkeypatch.setenv("INPUT_DIR", str(tmp_path / "empty_input"))
 
 
 def applies(stage: str, case: dict) -> bool:

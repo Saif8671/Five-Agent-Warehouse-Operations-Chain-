@@ -24,7 +24,7 @@ from pathlib import Path
 
 from shared.utils.records import build_output, build_record, check
 from shared.utils.server import make_app
-from shared.utils.stubs import effective_verdict, previous
+from shared.utils.stubs import effective_verdict, photos, previous, verdict_from
 
 from .rules import CHECK_CATALOG, RULE_CLAUSES, RULE_PACK, default_product
 from .vision import PROMPT_VERSION, observe
@@ -206,15 +206,62 @@ def _overall(checks: list[dict]) -> tuple[str, str]:
     return "PASS", "PASS — every required check passed with cited visual evidence."
 
 
+# ----------------------------------------------------------------- CSV replay (no photos)
+def _replay(request: dict, r: dict) -> dict:
+    """No photos: replay the sample CSV row, labelled. Not a judgment by this agent."""
+    from shared.utils.records import rollup
+
+    refs = [p["ref"] for p in photos(r)]
+    checks = [
+        check("polybag_sealed", verdict_from(r["polybag_present_sealed"], {"yes", "not_required"}, {"not_sealed", "missing"}),
+              None, expected="yes" if r["wo_polybag"] == "True" else "not_required",
+              observed=r["polybag_present_sealed"], evidence_refs=refs, uncertain_reason="poor_image"),
+        check("suffocation_warning", verdict_from(r["suffocation_warning"], {"legible", "not_required"}, {"missing", "illegible", "obscured_by_fold"}),
+              None, expected="legible" if r["wo_suffocation_warning"] == "True" else "not_required",
+              observed=r["suffocation_warning"], evidence_refs=refs, uncertain_reason="poor_image"),
+        check("fnsku_label_placement", verdict_from(r["fnsku_label_placement"], {"flat"}, {"on_seam", "on_curve", "missing"}),
+              None, expected="flat", observed=r["fnsku_label_placement"], evidence_refs=refs, uncertain_reason="poor_image"),
+        check("original_barcode_covered", verdict_from(r["original_barcode_covered"], {"yes"}, {"no"}),
+              None, expected="yes", observed=r["original_barcode_covered"], evidence_refs=refs, uncertain_reason="poor_image"),
+        check("expiry_date", verdict_from(r["expiry_date"], {"legible", "not_required"}, {"missing", "illegible_after_wrap"}),
+              None, expected="legible" if r["wo_expiry_date"] == "True" else "not_required",
+              observed=r["expiry_date"], evidence_refs=refs, uncertain_reason="poor_image"),
+        check("handling_marks", verdict_from(r["handling_marks"], {"all_present", "not_required"}, {"some_missing", "missing"}),
+              None, expected="all_present" if r["wo_handling_marks"] else "not_required",
+              observed=r["handling_marks"], evidence_refs=refs, uncertain_reason="poor_image"),
+    ]
+    verdict = rollup(checks)
+    prev = previous(request, STAGE)
+    if prev:
+        verdict = effective_verdict(request, prev)
+    outcome = {"PASS": "compliant", "FAIL": "non_compliant", "UNCERTAIN": "pending_review"}[verdict]
+    record = build_record(
+        request, agent_id=AGENT_ID, record_id=r["record_id"], captured_at=r["captured_at"],
+        operator_id=r["operator_id"],
+        refs={"work_order_id": r["work_order_id"], "fba_shipment_id": r["fba_shipment_id"],
+              "sku": r["sku"], "asin": r["asin"], "fnsku": r["fnsku"]},
+        checks=checks, outcome=outcome, verdict=verdict,
+        model={"name": "csv-replay", "version": "0", "provider": None, "calls": 0, "cost_usd": 0},
+        inputs=photos(r),
+        reason="csv-replay of the Round 2 sample row: no photos were supplied, so no model looked at anything.",
+        payload={"measurements": None, "rule_pack": RULE_PACK, "replay": True},
+    )
+    return build_output(record)
+
+
 # ----------------------------------------------------------------- entry point
 def handle(request: dict) -> dict:
     _assert_tenant(request)
     subject = request["subject"]
     product = _resolve_product(request)
-    photos = _load_photos(request.get("inputs", []))
-    refs = [p["ref"] for p in photos]
+    loaded_photos = _load_photos(request.get("inputs", []))
+    if not loaded_photos:
+        from shared.utils import sample_data
+        if sample_data.has("prep", subject["subject_id"], subject["org_id"]):
+            return _replay(request, sample_data.row("prep", subject["subject_id"], subject["org_id"]))
+    refs = [p["ref"] for p in loaded_photos]
 
-    vision = observe(product, photos, CHECK_CATALOG, RULE_CLAUSES)
+    vision = observe(product, loaded_photos, CHECK_CATALOG, RULE_CLAUSES)
     checks = evaluate(product, vision, refs)
     verdict, reason = _overall(checks)
     outcome = {"PASS": "compliant", "FAIL": "non_compliant", "UNCERTAIN": "pending_review"}[verdict]
@@ -239,7 +286,7 @@ def handle(request: dict) -> dict:
               "asin": request.get("context", {}).get("case", {}).get("asin"),
               "fba_shipment_id": request.get("context", {}).get("case", {}).get("fba_shipment_id")},
         checks=checks, outcome=outcome, verdict=verdict, model=model,
-        inputs=[{"ref": p["ref"], "sha256": None, "kind": "image"} for p in photos],
+        inputs=[{"ref": p["ref"], "sha256": None, "kind": "image"} for p in loaded_photos],
         reason=reason,
         payload={
             # F-07: Recovery asked Prep for measured weight/dimensions. This agent is camera-only
