@@ -92,7 +92,7 @@ cube-round3-pod-main/
 └── render.yaml             # Render deployment configuration
 ```
 
-The repository also includes presentation, abstract, architecture, and submission documents at the repository root.
+Submission materials are kept in [`docs/submission-materials/`](docs/submission-materials/), separate from the source tree.
 
 ## Agent Responsibilities
 
